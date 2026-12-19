@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pelita Kecil — Belajar Qur'an Anak</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#fff8ec;--ink:#23403a;--teal:#0f766e;--teal2:#14b8a6;--gold:#f59e0b;--pink:#f472b6;--card:#fff;--soft:#e6f4f1;--radius:26px}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif}
+body{background:radial-gradient(900px 500px at 15% -10%,#fde68a55,transparent),radial-gradient(900px 600px at 110% 10%,#99f6e455,transparent),var(--bg);min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:0}
+button:active{transform:scale(.97)}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 18px 60px}
+header{display:flex;align-items:center;gap:16px;padding:10px 4px 4px;flex-wrap:wrap}
+.logo{font-size:clamp(30px,5vw,52px);font-weight:900;letter-spacing:-.02em}
+.logo span{color:var(--teal)}
+.tag{font-size:clamp(15px,2.4vw,20px);color:#52706a;font-weight:700}
+.starpill{margin-left:auto;background:#fff;border:3px solid #fde68a;border-radius:999px;padding:12px 20px;font-size:24px;font-weight:900;box-shadow:0 6px 18px #0001}
+.mascot{font-size:64px;line-height:1}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:22px}
+.card{background:var(--card);border-radius:var(--radius);padding:26px;min-height:190px;text-align:left;box-shadow:0 10px 28px #23403a14;border:3px solid #00000008;display:flex;flex-direction:column;gap:8px}
+.card .ico{font-size:58px}.card h2{margin:0;font-size:30px}.card p{margin:0;font-size:18px;color:#52706a;font-weight:650;line-height:1.35}
+.card:nth-child(1){background:linear-gradient(145deg,#ccfbf1,#fff)}.card:nth-child(2){background:linear-gradient(145deg,#fce7f3,#fff)}
+.card:nth-child(3){background:linear-gradient(145deg,#fef3c7,#fff)}.card:nth-child(4){background:linear-gradient(145deg,#dbeafe,#fff)}
+.card:nth-child(5){background:linear-gradient(145deg,#ede9fe,#fff)}.card:nth-child(6){background:linear-gradient(145deg,#dcfce7,#fff)}
+.view{display:none}.view.on{display:block}
+.topbar{display:flex;align-items:center;gap:14px;margin:16px 0;flex-wrap:wrap}
+.back{background:var(--teal);color:#fff;font-size:20px;font-weight:900;border-radius:999px;padding:16px 24px;min-height:64px}
+.topbar h2{font-size:clamp(28px,4.5vw,44px);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px}
+.letter{background:#fff;border-radius:22px;min-height:128px;padding:12px;box-shadow:0 6px 18px #23403a12;position:relative}
+.letter .ar{font-size:58px;line-height:1.15;font-family:"Traditional Arabic","Amiri","Scheherazade New",serif}
+.letter .nm{font-size:18px;font-weight:900;color:var(--teal)}
+.letter.learned{outline:4px solid #fbbf24}
+.letter .done{position:absolute;top:8px;right:12px;font-size:22px}
+.panel{background:#fff;border-radius:var(--radius);padding:26px;box-shadow:0 10px 28px #23403a14}
+.bigAr{font-size:clamp(110px,24vw,210px);line-height:1.25;text-align:center;font-family:"Traditional Arabic","Amiri","Scheherazade New",serif;color:var(--teal)}
+.center{text-align:center}.muted{color:#52706a;font-weight:700;font-size:19px;line-height:1.45}
+.btn{background:var(--teal);color:#fff;font-size:22px;font-weight:900;border-radius:999px;padding:18px 30px;min-height:68px;box-shadow:0 8px 20px #0f766e33}
+.btn.gold{background:var(--gold);color:#451a03}.btn.soft{background:var(--soft);color:var(--teal)}.btn.pink{background:var(--pink);color:#fff}
+.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+canvas#trace{width:100%;height:min(56vh,520px);background:#fffdf7;border:4px dashed #99f6e4;border-radius:24px;touch-action:none;display:block}
+.chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.chip{background:#fff;border:3px solid var(--soft);border-radius:999px;padding:14px 20px;font-size:19px;font-weight:900;min-height:60px}
+.chip.on{background:var(--teal);color:#fff}
+.readgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.read{background:#fff;border-radius:22px;padding:20px;min-height:150px;box-shadow:0 6px 18px #23403a12}
+.read .ar{font-size:64px;font-family:"Traditional Arabic","Amiri",serif;line-height:1.3}
+.read .tr{font-weight:900;color:var(--teal);font-size:19px}
+.list{display:grid;gap:14px}
+.item{background:#fff;border-radius:22px;padding:22px;text-align:left;box-shadow:0 6px 18px #23403a12;width:100%}
+.item h3{margin:0 0 6px;font-size:26px}.item p{margin:4px 0;font-size:18px;line-height:1.5}
+.arabic{font-size:clamp(28px,5vw,42px);line-height:1.9;font-family:"Traditional Arabic","Amiri","Scheherazade New",serif;direction:rtl;text-align:right;color:#134e4a}
+.verse{background:var(--soft);border-radius:18px;padding:16px;margin:12px 0;width:100%;text-align:left}
+.verse .latin{font-size:18px;font-weight:750;line-height:1.5}.verse .arti{font-size:17px;color:#52706a;line-height:1.5}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:20px}
+.opt{background:#fff;border-radius:24px;min-height:150px;font-size:76px;font-family:"Traditional Arabic","Amiri",serif;box-shadow:0 8px 22px #23403a14}
+.opt.right{outline:6px solid #22c55e}.opt.wrong{outline:6px solid #f87171;opacity:.55}
+.score{font-size:26px;font-weight:900;text-align:center}
+#balloonBox{position:relative;height:56vh;min-height:420px;background:linear-gradient(#bae6fd,#e0f2fe 60%,#bbf7d0);border-radius:26px;overflow:hidden}
+.balloon{position:absolute;width:104px;height:128px;border-radius:50% 50% 48% 52%;font-size:56px;font-family:"Traditional Arabic","Amiri",serif;color:#fff;font-weight:900;box-shadow:inset -12px -14px 0 #0002}
+.memgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
+.mem{background:var(--teal);color:#fff;border-radius:22px;min-height:132px;font-size:54px;font-family:"Traditional Arabic","Amiri",serif}
+.mem.open{background:#fff;color:var(--ink);outline:4px solid #fbbf24}.mem.match{background:#dcfce7;outline:4px solid #22c55e}
+.progressbar{height:26px;background:#e5e7eb;border-radius:999px;overflow:hidden}.progressbar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal2),var(--gold));border-radius:999px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:#134e4a;color:#fff;font-size:22px;font-weight:900;padding:18px 28px;border-radius:999px;transition:.3s;z-index:9;box-shadow:0 14px 34px #0003;max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+footer{text-align:center;color:#7a948e;font-weight:700;margin-top:34px;line-height:1.5}
+@media(max-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}.card{min-height:160px}.starpill{margin-left:0}}
+</style></head><body><div class="wrap">
+<header><div class="mascot" aria-hidden="true">🦉</div><div><div class="logo">Pelita <span>Kecil</span></div><div class="tag">Belajar Qur'an sambil bermain 🌙</div></div>
+<div class="starpill">⭐ <span id="stars">0</span></div></header>
+
+<section id="home" class="view on"><div class="menu" id="menu"></div>
+<div class="panel" style="margin-top:20px"><h2 style="margin-top:0">Kemajuanmu</h2><div class="progressbar"><i id="prog" style="width:0%"></i></div>
+<p class="muted" id="progText"></p></div>
+<footer>Dibuat untuk belajar bersama orang tua. Tanpa akun, tanpa iklan, kemajuan tersimpan di perangkat ini.</footer></section>
+
+<section id="hijaiyah" class="view"><div class="topbar"><button class="back" data-go="home">← Kembali</button><h2>Huruf Hijaiyah</h2></div>
+<div id="letterDetail"></div><div class="grid" id="letterGrid" style="margin-top:18px"></div></section>
+
+<section id="tracing" class="view"><div class="topbar"><button class="back" data-go="home">← Kembali</button><h2>Tulis Huruf</h2></div>
+<div class="chips" id="traceChips"></div><canvas id="trace" width="1000" height="620"></canvas>
+<div class="row"><button class="btn soft" id="traceClear">🧽 Hapus</button><button class="btn gold" id="traceCheck">⭐ Periksa</button>
+<button class="btn" id="traceSay">🔊 Dengar</button></div><p class="muted center">Ikuti huruf pudar dengan jari atau pensil layar.</p></section>
+
+<section id="iqro" class="view"><div class="topbar"><button class="back" data-go="home">← Kembali</button><h2>Baca Iqro</h2></div>
+<div class="chips" id="iqroChips"></div><p class="muted center" id="iqroHint"></p><div class="readgrid" id="iqroGrid"></div>
+<div class="panel" style="margin-top:20px"><h2 class="center" style="margin-top:0">Kuis Dengar &amp; Pilih</h2>
+<div class="row"><button class="btn gold" id="quizStart">▶ Mulai Kuis</button></div><div id="quizBox"></div></div></section>
+
+<section id="doa" class="view"><div class="topbar"><button class="back" data-go="home">← Kembali</button><h2>Doa Harian</h2></div><div class="list" id="doaList"></div></section>
+
+<section id="juz" class="view"><div class="topbar"><button class="back" data-go="home">← Kembali</button><h2>Juz Amma</h2></div>
+<div id="surahList" class="list"></div><div id="surahDetail"></div></section>
+
+<section id="games" class="view"><div class="topbar"><button class="back" data-go="home">← Kembali</button><h2>Permainan</h2></div>
+<div class="chips"><button class="chip on" data-game="tebak">🎯 Tebak Huruf</button><button class="chip" data-game="balon">🎈 Balon Huruf</button><button class="chip" data-game="memori">🧠 Memori</button></div>
+<div id="gameBox"></div></section>
+</div><div class="toast" id="toast"></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const LETTERS=[["ا","Alif","Asad","أَسَد"],["ب","Ba","Baqarah","بَقَرَة"],["ت","Ta","Tuffah","تُفَّاح"],["ث","Tsa","Tsa'lab","ثَعْلَب"],["ج","Jim","Jamal","جَمَل"],["ح","Ha","Hisan","حِصَان"],["خ","Kha","Khubz","خُبْز"],["د","Dal","Dajajah","دَجَاجَة"],["ذ","Dzal","Dzi'b","ذِئْب"],["ر","Ra","Rajul","رَجُل"],["ز","Zai","Zahrah","زَهْرَة"],["س","Sin","Samakah","سَمَكَة"],["ش","Syin","Syams","شَمْس"],["ص","Shad","Shuuf","صُوف"],["ض","Dhad","Dhifda'","ضِفْدَع"],["ط","Tha","Thaa-ir","طَائِر"],["ظ","Zha","Zharf","ظَرْف"],["ع","Ain","Inab","عِنَب"],["غ","Ghain","Ghaimah","غَيْمَة"],["ف","Fa","Fiil","فِيل"],["ق","Qaf","Qamar","قَمَر"],["ك","Kaf","Kitaab","كِتَاب"],["ل","Lam","Laban","لَبَن"],["م","Mim","Mauzah","مَوْزَة"],["ن","Nun","Najmah","نَجْمَة"],["ه","Ha","Hilaal","هِلَال"],["و","Waw","Wardah","وَرْدَة"],["ي","Ya","Yad","يَد"]];
+const VO={"L0": "audio/L0.mp3", "L1": "audio/L1.mp3", "L2": "audio/L2.mp3", "L3": "audio/L3.mp3", "L4": "audio/L4.mp3", "L5": "audio/L5.mp3", "L6": "audio/L6.mp3", "L7": "audio/L7.mp3", "L8": "audio/L8.mp3", "L9": "audio/L9.mp3", "L10": "audio/L10.mp3", "L11": "audio/L11.mp3", "L12": "audio/L12.mp3", "L13": "audio/L13.mp3", "L14": "audio/L14.mp3", "L15": "audio/L15.mp3", "L16": "audio/L16.mp3", "L17": "audio/L17.mp3", "L18": "audio/L18.mp3", "L19": "audio/L19.mp3", "L20": "audio/L20.mp3", "L21": "audio/L21.mp3", "L22": "audio/L22.mp3", "L23": "audio/L23.mp3", "L24": "audio/L24.mp3", "L25": "audio/L25.mp3", "L26": "audio/L26.mp3", "L27": "audio/L27.mp3", "Q0_0": "audio/Q0_0.mp3", "Q1_0": "audio/Q1_0.mp3", "Q2_0": "audio/Q2_0.mp3", "Q3_0": "audio/Q3_0.mp3", "Q0_1": "audio/Q0_1.mp3", "Q1_1": "audio/Q1_1.mp3", "Q2_1": "audio/Q2_1.mp3", "Q3_1": "audio/Q3_1.mp3", "Q0_2": "audio/Q0_2.mp3", "Q1_2": "audio/Q1_2.mp3", "Q2_2": "audio/Q2_2.mp3", "Q3_2": "audio/Q3_2.mp3", "Q0_3": "audio/Q0_3.mp3", "Q1_3": "audio/Q1_3.mp3", "Q2_3": "audio/Q2_3.mp3", "Q3_3": "audio/Q3_3.mp3", "Q0_4": "audio/Q0_4.mp3", "Q1_4": "audio/Q1_4.mp3", "Q2_4": "audio/Q2_4.mp3", "Q3_4": "audio/Q3_4.mp3", "Q0_5": "audio/Q0_5.mp3", "Q1_5": "audio/Q1_5.mp3", "Q2_5": "audio/Q2_5.mp3", "Q3_5": "audio/Q3_5.mp3", "Q0_6": "audio/Q0_6.mp3", "Q1_6": "audio/Q1_6.mp3", "Q2_6": "audio/Q2_6.mp3", "Q3_6": "audio/Q3_6.mp3", "Q0_7": "audio/Q0_7.mp3", "Q1_7": "audio/Q1_7.mp3", "Q2_7": "audio/Q2_7.mp3", "Q3_7": "audio/Q3_7.mp3", "Q0_8": "audio/Q0_8.mp3", "Q1_8": "audio/Q1_8.mp3", "Q2_8": "audio/Q2_8.mp3", "Q3_8": "audio/Q3_8.mp3", "Q0_9": "audio/Q0_9.mp3", "Q1_9": "audio/Q1_9.mp3", "Q2_9": "audio/Q2_9.mp3", "Q3_9": "audio/Q3_9.mp3", "Q0_10": "audio/Q0_10.mp3", "Q1_10": "audio/Q1_10.mp3", "Q2_10": "audio/Q2_10.mp3", "Q3_10": "audio/Q3_10.mp3", "Q0_11": "audio/Q0_11.mp3", "Q1_11": "audio/Q1_11.mp3", "Q2_11": "audio/Q2_11.mp3", "Q3_11": "audio/Q3_11.mp3", "Q0_12": "audio/Q0_12.mp3", "Q1_12": "audio/Q1_12.mp3", "Q2_12": "audio/Q2_12.mp3", "Q3_12": "audio/Q3_12.mp3", "Q0_13": "audio/Q0_13.mp3", "Q1_13": "audio/Q1_13.mp3", "Q2_13": "audio/Q2_13.mp3", "Q3_13": "audio/Q3_13.mp3", "Q0_14": "audio/Q0_14.mp3", "Q1_14": "audio/Q1_14.mp3", "Q2_14": "audio/Q2_14.mp3", "Q3_14": "audio/Q3_14.mp3", "Q0_15": "audio/Q0_15.mp3", "Q1_15": "audio/Q1_15.mp3", "Q2_15": "audio/Q2_15.mp3", "Q3_15": "audio/Q3_15.mp3", "Q0_16": "audio/Q0_16.mp3", "Q1_16": "audio/Q1_16.mp3", "Q2_16": "audio/Q2_16.mp3", "Q3_16": "audio/Q3_16.mp3", "Q0_17": "audio/Q0_17.mp3", "Q1_17": "audio/Q1_17.mp3", "Q2_17": "audio/Q2_17.mp3", "Q3_17": "audio/Q3_17.mp3", "Q0_18": "audio/Q0_18.mp3", "Q1_18": "audio/Q1_18.mp3", "Q2_18": "audio/Q2_18.mp3", "Q3_18": "audio/Q3_18.mp3", "Q0_19": "audio/Q0_19.mp3", "Q1_19": "audio/Q1_19.mp3", "Q2_19": "audio/Q2_19.mp3", "Q3_19": "audio/Q3_19.mp3", "Q0_20": "audio/Q0_20.mp3", "Q1_20": "audio/Q1_20.mp3", "Q2_20": "audio/Q2_20.mp3", "Q3_20": "audio/Q3_20.mp3", "Q0_21": "audio/Q0_21.mp3", "Q1_21": "audio/Q1_21.mp3", "Q2_21": "audio/Q2_21.mp3", "Q3_21": "audio/Q3_21.mp3", "Q0_22": "audio/Q0_22.mp3", "Q1_22": "audio/Q1_22.mp3", "Q2_22": "audio/Q2_22.mp3", "Q3_22": "audio/Q3_22.mp3", "Q0_23": "audio/Q0_23.mp3", "Q1_23": "audio/Q1_23.mp3", "Q2_23": "audio/Q2_23.mp3", "Q3_23": "audio/Q3_23.mp3", "Q0_24": "audio/Q0_24.mp3", "Q1_24": "audio/Q1_24.mp3", "Q2_24": "audio/Q2_24.mp3", "Q3_24": "audio/Q3_24.mp3", "Q0_25": "audio/Q0_25.mp3", "Q1_25": "audio/Q1_25.mp3", "Q2_25": "audio/Q2_25.mp3", "Q3_25": "audio/Q3_25.mp3", "Q0_26": "audio/Q0_26.mp3", "Q1_26": "audio/Q1_26.mp3", "Q2_26": "audio/Q2_26.mp3", "Q3_26": "audio/Q3_26.mp3", "Q0_27": "audio/Q0_27.mp3", "Q1_27": "audio/Q1_27.mp3", "Q2_27": "audio/Q2_27.mp3", "Q3_27": "audio/Q3_27.mp3", "D0": "audio/D0.mp3", "D1": "audio/D1.mp3", "D2": "audio/D2.mp3", "D3": "audio/D3.mp3", "D4": "audio/D4.mp3", "D5": "audio/D5.mp3", "D6": "audio/D6.mp3", "D7": "audio/D7.mp3", "V0_0": "audio/V0_0.mp3", "V0_1": "audio/V0_1.mp3", "V0_2": "audio/V0_2.mp3", "V0_3": "audio/V0_3.mp3", "V0_4": "audio/V0_4.mp3", "V0_5": "audio/V0_5.mp3", "V0_6": "audio/V0_6.mp3", "V1_0": "audio/V1_0.mp3", "V1_1": "audio/V1_1.mp3", "V1_2": "audio/V1_2.mp3", "V1_3": "audio/V1_3.mp3", "V2_0": "audio/V2_0.mp3", "V2_1": "audio/V2_1.mp3", "V2_2": "audio/V2_2.mp3", "V3_0": "audio/V3_0.mp3", "V3_1": "audio/V3_1.mp3", "V3_2": "audio/V3_2.mp3", "V4_0": "audio/V4_0.mp3", "V4_1": "audio/V4_1.mp3", "V4_2": "audio/V4_2.mp3", "V5_0": "audio/V5_0.mp3", "V5_1": "audio/V5_1.mp3", "V5_2": "audio/V5_2.mp3", "V5_3": "audio/V5_3.mp3", "V5_4": "audio/V5_4.mp3", "V6_0": "audio/V6_0.mp3", "V6_1": "audio/V6_1.mp3", "V6_2": "audio/V6_2.mp3", "V6_3": "audio/V6_3.mp3", "V6_4": "audio/V6_4.mp3", "V6_5": "audio/V6_5.mp3"};
+let S=JSON.parse(localStorage.getItem("pelita-kecil")||'{"stars":0,"learned":[],"best":{}}');
+function save(){localStorage.setItem("pelita-kecil",JSON.stringify(S));renderProgress()}
+function addStars(n){S.stars+=n;save();toast("⭐ +"+n+" bintang! Hebat!")}
+function toast(t){let e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2200)}
+let AC;function sfx(type){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;
+ const tone=(f,d=.14,type2="sine",v=.16,at=0)=>{let o=AC.createOscillator(),g=AC.createGain();o.type=type2;o.frequency.value=f;g.gain.setValueAtTime(v,t+at);g.gain.exponentialRampToValueAtTime(.001,t+at+d);o.connect(g).connect(AC.destination);o.start(t+at);o.stop(t+at+d)};
+ if(type==="pop")tone(520,.1,"sine",.18); if(type==="click")tone(740,.07,"triangle",.12);
+ if(type==="good")[523,659,784].forEach((f,i)=>tone(f,.18,"sine",.15,i*.09));
+ if(type==="bad")tone(220,.22,"sine",.12); if(type==="balloon"){tone(300,.08,"square",.08);tone(900,.16,"sine",.14,.05)}}catch(e){}}
+let voAudio=null,voQueue=[];
+function speak(text,lang="ar-SA",rate=.75){try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=rate;u.pitch=1.25;
+ let v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith(lang.slice(0,2)));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function playVO(key,fallback){try{
+ if(!VO[key]){if(fallback)speak(fallback[0],fallback[1]||"ar-SA",fallback[2]||.8);return}
+ if(voAudio){voAudio.pause();voAudio.onended=null}
+ voQueue=[];
+ voAudio=new Audio(VO[key]);voAudio.preload="auto";
+ let p=voAudio.play();
+ if(p&&p.catch)p.catch(()=>{if(fallback)speak(fallback[0],fallback[1]||"ar-SA",fallback[2]||.8);else toast("Ketuk lagi tombol Dengar ya 🔊")});
+}catch(e){if(fallback)speak(fallback[0],fallback[1]||"ar-SA",fallback[2]||.8)}}
+function playVOSeq(keys){try{
+ if(voAudio){voAudio.pause();voAudio.onended=null}
+ voQueue=keys.slice();
+ const next=()=>{let k=voQueue.shift();if(!k||!VO[k])return;
+  voAudio=new Audio(VO[k]);voAudio.onended=()=>setTimeout(next,250);
+  let p=voAudio.play();if(p&&p.catch)p.catch(()=>toast("Ketuk lagi tombol Dengar ya 🔊"))};
+ next()}catch(e){}}
+document.addEventListener("pointerdown",()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}},{once:false});
+function go(id){$$(".view").forEach(v=>v.classList.toggle("on",v.id===id));window.scrollTo({top:0});sfx("click");
+ if(id==="tracing")setTimeout(drawGuide,60)}
+document.addEventListener("click",e=>{let g=e.target.closest("[data-go]");if(g)go(g.dataset.go)});
+const MENU=[["hijaiyah","🔤","Hijaiyah","Kenali 28 huruf dan bunyinya"],["tracing","✏️","Tulis Huruf","Menebalkan huruf dengan jari"],
+["iqro","📖","Baca Iqro","Bertahap: fathah, kasrah, dammah"],["doa","🤲","Doa Harian","Doa pendek untuk setiap hari"],
+["juz","🌙","Juz Amma","Surah pendek ayat demi ayat"],["games","🎮","Permainan","Tebak huruf, balon, dan memori"]];
+$("#menu").innerHTML=MENU.map(m=>`<button class="card" data-go="${m[0]}"><span class="ico">${m[1]}</span><h2>${m[2]}</h2><p>${m[3]}</p></button>`).join("");
+function renderProgress(){$("#stars").textContent=S.stars;let n=S.learned.length;$("#prog").style.width=(n/28*100)+"%";
+ $("#progText").textContent=`${n} dari 28 huruf sudah dipelajari. Terus semangat!`}
+// Hijaiyah
+let cur=0;
+function showLetter(i){cur=(i+28)%28;let L=LETTERS[cur];sfx("pop");
+ $("#letterDetail").innerHTML=`<div class="panel"><div class="bigAr">${L[0]}</div>
+ <div class="center" style="font-size:34px;font-weight:900">${L[1]}</div>
+ <p class="muted center">Contoh: <span class="arabic" style="font-size:34px">${L[3]}</span> — ${L[2]}</p>
+ <div class="row"><button class="btn soft" onclick="showLetter(cur-1)">← Sebelumnya</button>
+ <button class="btn gold" onclick="playVO('L${cur}',['${L[1]}','id-ID',.9])">🔊 Dengar</button>
+ <button class="btn" onclick="learn(${cur})">⭐ Aku Bisa!</button>
+ <button class="btn soft" onclick="showLetter(cur+1)">Berikutnya →</button></div></div>`;renderLetters()}
+function learn(i){if(!S.learned.includes(i)){S.learned.push(i);addStars(2)}else toast("Sudah dipelajari, bagus!");sfx("good");renderLetters()}
+function renderLetters(){$("#letterGrid").innerHTML=LETTERS.map((L,i)=>`<button class="letter ${S.learned.includes(i)?"learned":""}" onclick="showLetter(${i});window.scrollTo({top:0,behavior:'smooth'})">${S.learned.includes(i)?'<span class="done">⭐</span>':""}<div class="ar">${L[0]}</div><div class="nm">${L[1]}</div></button>`).join("")}
+showLetter(0);
+// Tracing
+let traceIdx=0,drawing=false,guideData=null;
+const cv=$("#trace"),ctx=cv.getContext("2d");
+$("#traceChips").innerHTML=LETTERS.map((L,i)=>`<button class="chip ${i===0?"on":""}" data-t="${i}">${L[0]} ${L[1]}</button>`).join("");
+$("#traceChips").onclick=e=>{let b=e.target.closest("[data-t]");if(!b)return;traceIdx=+b.dataset.t;
+ $$("#traceChips .chip").forEach(c=>c.classList.toggle("on",+c.dataset.t===traceIdx));drawGuide();sfx("click")};
+function drawGuide(){ctx.clearRect(0,0,cv.width,cv.height);ctx.font='460px "Traditional Arabic","Amiri",serif';
+ ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="rgba(20,184,166,.20)";
+ ctx.fillText(LETTERS[traceIdx][0],cv.width/2,cv.height/2+30);
+ guideData=ctx.getImageData(0,0,cv.width,cv.height)}
+function pos(e){let r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
+cv.addEventListener("pointerdown",e=>{drawing=true;cv.setPointerCapture(e.pointerId);let[x,y]=pos(e);ctx.beginPath();ctx.moveTo(x,y);sfx("click")});
+cv.addEventListener("pointermove",e=>{if(!drawing)return;let[x,y]=pos(e);ctx.strokeStyle="#f59e0b";ctx.lineWidth=34;ctx.lineCap="round";ctx.lineJoin="round";ctx.lineTo(x,y);ctx.stroke()});
+["pointerup","pointercancel"].forEach(ev=>cv.addEventListener(ev,()=>drawing=false));
+$("#traceClear").onclick=()=>{drawGuide();sfx("pop")};
+$("#traceSay").onclick=()=>playVO('L'+traceIdx,[LETTERS[traceIdx][1],'id-ID',.9]);
+$("#traceCheck").onclick=()=>{let img=ctx.getImageData(0,0,cv.width,cv.height).data,g=guideData.data,hit=0,total=0,ink=0;
+ for(let i=0;i<img.length;i+=16){let guide=g[i+3]>30;let drawn=img[i]>200&&img[i+1]>110&&img[i+1]<210&&img[i+2]<90;
+  if(guide){total++;if(drawn)hit++} if(drawn)ink++}
+ let cover=total?hit/total:0;
+ if(ink<200){toast("Tulis dulu hurufnya ya ✏️");sfx("bad")}
+ else if(cover>.28){sfx("good");addStars(3);if(!S.learned.includes(traceIdx)){S.learned.push(traceIdx);save();renderLetters()}}
+ else{toast("Bagus! Tebalkan lagi mengikuti huruf pudar 💪");sfx("pop")}};
+// Iqro
+const STAGES=[["Tahap 1 · Fathah (a)","َ","bunyi a","Bunyi huruf + a, contoh ba, ta, tsa"],
+["Tahap 2 · Kasrah (i)","ِ","bunyi i","Bunyi huruf + i, contoh bi, ti, tsi"],
+["Tahap 3 · Dammah (u)","ُ","bunyi u","Bunyi huruf + u, contoh bu, tu, tsu"],
+["Tahap 4 · Tanwin","ً","bunyi an","Akhiran -an, contoh ban, tan, tsan"]];
+let stage=0;
+$("#iqroChips").innerHTML=STAGES.map((s,i)=>`<button class="chip ${i===0?"on":""}" data-s="${i}">${s[0]}</button>`).join("");
+function renderIqro(){let[,mark,,hint]=STAGES[stage];$("#iqroHint").textContent=hint;
+ $("#iqroGrid").innerHTML=LETTERS.map((L,i)=>`<button class="read" onclick="playVO('Q${stage}_${i}',['${L[0]}${mark}'])"><div class="ar">${L[0]}${mark}</div><div class="tr">ketuk untuk dengar 🔊</div></button>`).join("")}
+$("#iqroChips").onclick=e=>{let b=e.target.closest("[data-s]");if(!b)return;stage=+b.dataset.s;
+ $$("#iqroChips .chip").forEach(c=>c.classList.toggle("on",+c.dataset.s===stage));renderIqro();sfx("click")};
+renderIqro();
+let quiz=null;
+$("#quizStart").onclick=()=>{let mark=STAGES[stage][1];let idx=[...LETTERS.keys()].sort(()=>Math.random()-.5).slice(0,4);
+ quiz=idx[Math.floor(Math.random()*4)];
+ $("#quizBox").innerHTML=`<p class="score">Dengarkan, lalu pilih huruf yang benar</p>
+ <div class="row"><button class="btn gold" onclick="playVO('Q${stage}_${quiz}',['${LETTERS[quiz][0]}${mark}'])">🔊 Putar Lagi</button></div>
+ <div class="opts">${idx.map(i=>`<button class="opt" data-q="${i}">${LETTERS[i][0]}${mark}</button>`).join("")}</div>`;
+ playVO('Q'+stage+'_'+quiz,[LETTERS[quiz][0]+mark])};
+$("#quizBox").onclick=e=>{let b=e.target.closest("[data-q]");if(!b||quiz===null)return;
+ if(+b.dataset.q===quiz){b.classList.add("right");sfx("good");addStars(2);quiz=null;setTimeout(()=>$("#quizStart").click(),1400)}
+ else{b.classList.add("wrong");sfx("bad");toast("Coba lagi, kamu bisa!")}};
+// Doa
+const DOAS=[["Sebelum Makan","بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ","Bismillaahi wa 'alaa barakatillaah","Dengan nama Allah dan atas berkah Allah."],
+["Sesudah Makan","الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا","Alhamdulillaahil ladzii ath'amanaa wa saqaanaa","Segala puji bagi Allah yang memberi kami makan dan minum."],
+["Sebelum Tidur","بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا","Bismikallaahumma amuutu wa ahyaa","Dengan nama-Mu ya Allah aku mati dan aku hidup."],
+["Bangun Tidur","الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا","Alhamdulillaahil ladzii ahyaanaa ba'da maa amaatanaa","Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami."],
+["Masuk Kamar Mandi","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ","Allaahumma innii a'uudzu bika minal khubutsi wal khabaa-its","Ya Allah, aku berlindung kepada-Mu dari gangguan setan laki-laki dan perempuan."],
+["Keluar Rumah","بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ","Bismillaahi tawakkaltu 'alallaah","Dengan nama Allah, aku bertawakal kepada Allah."],
+["Untuk Kedua Orang Tua","رَّبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا","Rabbighfir lii wa liwaalidayya warhamhumaa","Ya Tuhanku, ampunilah aku dan kedua orang tuaku, dan sayangilah mereka."],
+["Sebelum Belajar","رَّبِّ زِدْنِي عِلْمًا","Rabbi zidnii 'ilmaa","Ya Tuhanku, tambahkanlah ilmu kepadaku."]];
+$("#doaList").innerHTML=DOAS.map((d,i)=>`<div class="item"><h3>🤲 ${d[0]}</h3><div class="arabic">${d[1]}</div>
+<p><b>${d[2]}</b></p><p>${d[3]}</p><div class="row" style="justify-content:flex-start">
+<button class="btn gold" onclick="playVO('D${i}',[DOAS[${i}][1]])">🔊 Dengar Doa</button>
+<button class="btn soft" onclick="sfx('good');addStars(1)">⭐ Sudah Hafal</button></div></div>`).join("");
+// Juz Amma
+const SURAHS=[["Al-Fatihah",[["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ","Bismillaahir rahmaanir rahiim","Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang."],
+["الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ","Alhamdu lillaahi rabbil 'aalamiin","Segala puji bagi Allah, Tuhan seluruh alam."],
+["الرَّحْمَٰنِ الرَّحِيمِ","Arrahmaanir rahiim","Yang Maha Pengasih lagi Maha Penyayang."],
+["مَالِكِ يَوْمِ الدِّينِ","Maaliki yaumid diin","Pemilik hari pembalasan."],
+["إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","Iyyaaka na'budu wa iyyaaka nasta'iin","Hanya kepada-Mu kami menyembah dan hanya kepada-Mu kami memohon pertolongan."],
+["اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ","Ihdinash shiraathal mustaqiim","Tunjukilah kami jalan yang lurus."],
+["صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ","Shiraathal ladziina an'amta 'alaihim, ghairil maghdhuubi 'alaihim wa ladh-dhaalliin","Jalan orang-orang yang Engkau beri nikmat, bukan jalan mereka yang dimurkai dan bukan pula jalan mereka yang sesat."]]],
+["Al-Ikhlas",[["قُلْ هُوَ اللَّهُ أَحَدٌ","Qul huwallaahu ahad","Katakanlah: Dialah Allah Yang Maha Esa."],
+["اللَّهُ الصَّمَدُ","Allaahush shamad","Allah tempat bergantung segala sesuatu."],
+["لَمْ يَلِدْ وَلَمْ يُولَدْ","Lam yalid wa lam yuulad","Dia tidak beranak dan tidak diperanakkan."],
+["وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ","Wa lam yakul lahuu kufuwan ahad","Dan tidak ada sesuatu pun yang setara dengan Dia."]]],
+["Al-Kautsar",[["إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ","Innaa a'thainaakal kautsar","Sungguh, Kami telah memberimu nikmat yang banyak."],
+["فَصَلِّ لِرَبِّكَ وَانْحَرْ","Fashalli lirabbika wanhar","Maka salatlah karena Tuhanmu dan berkurbanlah."],
+["إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ","Inna syaani-aka huwal abtar","Sungguh, orang yang membencimu dialah yang terputus."]]],
+["Al-Asr",[["وَالْعَصْرِ","Wal 'ashr","Demi masa."],
+["إِنَّ الْإِنسَانَ لَفِي خُسْرٍ","Innal insaana lafii khusr","Sungguh, manusia berada dalam kerugian."],
+["إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ","Illal ladziina aamanuu wa 'amilush shaalihaati wa tawaashau bil haqqi wa tawaashau bish shabr","Kecuali orang-orang yang beriman, beramal saleh, saling menasihati dalam kebenaran dan kesabaran."]]],
+["An-Nasr",[["إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ","Idzaa jaa-a nashrullaahi wal fath","Apabila pertolongan Allah dan kemenangan telah datang."],
+["وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا","Wa ra-aitan naasa yadkhuluuna fii diinillaahi afwaajaa","Dan engkau melihat manusia berbondong-bondong masuk agama Allah."],
+["فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ۚ إِنَّهُ كَانَ تَوَّابًا","Fasabbih bihamdi rabbika wastaghfirh, innahuu kaana tawwaabaa","Maka bertasbihlah dengan memuji Tuhanmu dan mohonlah ampun kepada-Nya. Sungguh, Dia Maha Penerima tobat."]]],
+["Al-Falaq",[["قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ","Qul a'uudzu birabbil falaq","Katakanlah: Aku berlindung kepada Tuhan yang menguasai waktu subuh."],
+["مِن شَرِّ مَا خَلَقَ","Min syarri maa khalaq","Dari kejahatan makhluk yang Dia ciptakan."],
+["وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ","Wa min syarri ghaasiqin idzaa waqab","Dan dari kejahatan malam apabila telah gelap gulita."],
+["وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ","Wa min syarrin naffaatsaati fil 'uqad","Dan dari kejahatan perempuan-perempuan penyihir yang meniup pada buhul-buhul."],
+["وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ","Wa min syarri haasidin idzaa hasad","Dan dari kejahatan orang yang dengki apabila dia dengki."]]],
+["An-Nas",[["قُلْ أَعُوذُ بِرَبِّ النَّاسِ","Qul a'uudzu birabbin naas","Katakanlah: Aku berlindung kepada Tuhannya manusia."],
+["مَلِكِ النَّاسِ","Malikin naas","Raja manusia."],
+["إِلَٰهِ النَّاسِ","Ilaahin naas","Sembahan manusia."],
+["مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ","Min syarril waswaasil khannaas","Dari kejahatan setan yang bersembunyi."],
+["الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ","Alladzii yuwaswisu fii shuduurin naas","Yang membisikkan kejahatan ke dalam dada manusia."],
+["مِنَ الْجِنَّةِ وَالنَّاسِ","Minal jinnati wan naas","Dari golongan jin dan manusia."]]]];
+$("#surahList").innerHTML=SURAHS.map((s,i)=>`<button class="item" onclick="showSurah(${i})"><h3>🌙 ${s[0]}</h3><p>${s[1].length} ayat · ketuk untuk belajar</p></button>`).join("");
+function showSurah(i){let s=SURAHS[i];sfx("pop");
+ $("#surahDetail").innerHTML=`<div class="panel" style="margin-top:18px"><h2 class="center" style="font-size:38px;margin-top:0">${s[0]}</h2>
+ ${s[1].map((v,j)=>`<button class="verse" onclick="playVO('V${i}_${j}',[SURAHS[${i}][1][${j}][0]])"><div class="arabic">${v[0]}</div>
+ <div class="latin">${j+1}. ${v[1]} 🔊</div><div class="arti">${v[2]}</div></button>`).join("")}
+ <div class="row"><button class="btn gold" onclick="playVOSeq(SURAHS[${i}][1].map((v,j)=>'V${i}_'+j))">🔊 Dengar Semua</button>
+ <button class="btn" onclick="sfx('good');addStars(3)">⭐ Selesai Belajar</button></div></div>`;
+ $("#surahDetail").scrollIntoView({behavior:"smooth"})}
+// Games
+let gameTimers=[];
+function clearTimers(){gameTimers.forEach(clearInterval);gameTimers=[]}
+$$("[data-game]").forEach(b=>b.onclick=()=>{$$("[data-game]").forEach(x=>x.classList.toggle("on",x===b));startGame(b.dataset.game)});
+function startGame(kind){clearTimers();sfx("click");
+ if(kind==="tebak"){let idx=[...LETTERS.keys()].sort(()=>Math.random()-.5).slice(0,4);
+  let ans=idx[Math.floor(Math.random()*4)];
+  $("#gameBox").innerHTML=`<div class="panel"><p class="score">Mana huruf <b>${LETTERS[ans][1]}</b>?</p>
+  <div class="row"><button class="btn gold" onclick="playVO('L${ans}',['${LETTERS[ans][1]}','id-ID',.9])">🔊 Dengar Nama</button></div>
+  <div class="opts">${idx.map(i=>`<button class="opt" data-g="${i}">${LETTERS[i][0]}</button>`).join("")}</div></div>`;
+  $("#gameBox").onclick=e=>{let b=e.target.closest("[data-g]");if(!b)return;
+   if(+b.dataset.g===ans){b.classList.add("right");sfx("good");addStars(2);setTimeout(()=>startGame("tebak"),1400)}
+   else{b.classList.add("wrong");sfx("bad");toast("Coba lagi ya!")}}}
+ if(kind==="balon"){let target=Math.floor(Math.random()*28),score=0,time=30;
+  $("#gameBox").innerHTML=`<p class="score">Pecahkan balon huruf ${LETTERS[target][1]} (${LETTERS[target][0]}) · Skor <span id="bs">0</span> · ⏰ <span id="bt">30</span></p><div id="balloonBox"></div>`;
+  const box=$("#balloonBox"),colors=["#f472b6","#14b8a6","#f59e0b","#60a5fa","#a78bfa"];
+  function spawn(){if(!document.body.contains(box))return;let isT=Math.random()<.45;
+   let i=isT?target:Math.floor(Math.random()*28);let b=document.createElement("button");b.className="balloon";
+   b.textContent=LETTERS[i][0];b.style.background=colors[Math.floor(Math.random()*colors.length)];
+   b.style.left=(4+Math.random()*82)+"%";b.style.bottom="-140px";box.appendChild(b);
+   let y=-140;let iv=setInterval(()=>{y+=3.2;b.style.bottom=y+"px";if(y>box.clientHeight+150){clearInterval(iv);b.remove()}},30);
+   gameTimers.push(iv);
+   b.onclick=()=>{clearInterval(iv);b.remove();
+    if(i===target){score++;$("#bs").textContent=score;sfx("balloon");playVO('L'+i,[LETTERS[i][1],'id-ID',.9])}
+    else{sfx("bad");toast("Itu huruf "+LETTERS[i][1])}}}
+  spawn();gameTimers.push(setInterval(spawn,950));
+  gameTimers.push(setInterval(()=>{time--;let e=$("#bt");if(e)e.textContent=time;
+   if(time<=0){clearTimers();sfx("good");addStars(Math.max(1,score));
+    $("#gameBox").innerHTML=`<div class="panel center"><h2>🎈 Selesai! Skor ${score}</h2><button class="btn gold" onclick="startGame('balon')">Main Lagi</button></div>`}},1000))}
+ if(kind==="memori"){let picks=[...LETTERS.keys()].sort(()=>Math.random()-.5).slice(0,6);
+  let cards=picks.flatMap(i=>[{i,t:"ar"},{i,t:"nm"}]).sort(()=>Math.random()-.5);
+  let open=[],matched=0;
+  $("#gameBox").innerHTML=`<p class="score">Cocokkan huruf dengan namanya</p><div class="memgrid">
+  ${cards.map((c,j)=>`<button class="mem" data-m="${j}">🌙</button>`).join("")}</div>`;
+  $("#gameBox").onclick=e=>{let b=e.target.closest("[data-m]");if(!b||b.classList.contains("open")||open.length>=2)return;
+   let c=cards[+b.dataset.m];b.classList.add("open");b.textContent=c.t==="ar"?LETTERS[c.i][0]:LETTERS[c.i][1];
+   b.style.fontSize=c.t==="ar"?"54px":"24px";sfx("pop");open.push([b,c]);
+   if(open.length===2){let[[a,x],[d,y]]=open;
+    if(x.i===y.i&&x.t!==y.t){a.classList.add("match");d.classList.add("match");open=[];matched++;sfx("good");playVO('L'+x.i,[LETTERS[x.i][1],'id-ID',.9]);
+     if(matched===6){addStars(5);toast("🧠 Semua cocok! Hebat!")}}
+    else setTimeout(()=>{open.forEach(([el])=>{el.classList.remove("open");el.textContent="🌙";el.style.fontSize="54px"});open=[];sfx("bad")},900)}}}}
+startGame("tebak");renderProgress();
+let h=location.hash.replace("#","");if(["hijaiyah","tracing","iqro","doa","juz","games"].includes(h))go(h);
+if("speechSynthesis"in window)speechSynthesis.getVoices();
+</script></body></html>
