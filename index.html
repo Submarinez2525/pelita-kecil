@@ -168,27 +168,44 @@ function learn(i){if(!S.learned.includes(i)){S.learned.push(i);addStars(2)}else 
 function renderLetters(){$("#letterGrid").innerHTML=LETTERS.map((L,i)=>`<button class="letter ${S.learned.includes(i)?"learned":""}" onclick="showLetter(${i});window.scrollTo({top:0,behavior:'smooth'})">${S.learned.includes(i)?'<span class="done">⭐</span>':""}<div class="ar">${L[0]}</div><div class="nm">${L[1]}</div></button>`).join("")}
 showLetter(0);
 // Tracing
-let traceIdx=0,drawing=false,guideData=null;
+let traceIdx=0,drawing=false,guideData=null,traceScored=false;
 const cv=$("#trace"),ctx=cv.getContext("2d");
 $("#traceChips").innerHTML=LETTERS.map((L,i)=>`<button class="chip ${i===0?"on":""}" data-t="${i}">${L[0]} ${L[1]}</button>`).join("");
 $("#traceChips").onclick=e=>{let b=e.target.closest("[data-t]");if(!b)return;traceIdx=+b.dataset.t;
  $$("#traceChips .chip").forEach(c=>c.classList.toggle("on",+c.dataset.t===traceIdx));drawGuide();sfx("click")};
-function drawGuide(){ctx.clearRect(0,0,cv.width,cv.height);ctx.font='460px "Traditional Arabic","Amiri",serif';
+function drawGuide(){traceScored=false;ctx.clearRect(0,0,cv.width,cv.height);ctx.font='460px "Traditional Arabic","Amiri",serif';
  ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="rgba(20,184,166,.20)";
  ctx.fillText(LETTERS[traceIdx][0],cv.width/2,cv.height/2+30);
  guideData=ctx.getImageData(0,0,cv.width,cv.height)}
 function pos(e){let r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
-cv.addEventListener("pointerdown",e=>{drawing=true;cv.setPointerCapture(e.pointerId);let[x,y]=pos(e);ctx.beginPath();ctx.moveTo(x,y);sfx("click")});
+cv.addEventListener("pointerdown",e=>{drawing=true;traceScored=false;cv.setPointerCapture(e.pointerId);let[x,y]=pos(e);ctx.beginPath();ctx.moveTo(x,y);sfx("click")});
 cv.addEventListener("pointermove",e=>{if(!drawing)return;let[x,y]=pos(e);ctx.strokeStyle="#f59e0b";ctx.lineWidth=34;ctx.lineCap="round";ctx.lineJoin="round";ctx.lineTo(x,y);ctx.stroke()});
 ["pointerup","pointercancel"].forEach(ev=>cv.addEventListener(ev,()=>drawing=false));
 $("#traceClear").onclick=()=>{drawGuide();sfx("pop")};
 $("#traceSay").onclick=()=>playVO('L'+traceIdx,[LETTERS[traceIdx][1],'id-ID',.9]);
-$("#traceCheck").onclick=()=>{let img=ctx.getImageData(0,0,cv.width,cv.height).data,g=guideData.data,hit=0,total=0,ink=0;
- for(let i=0;i<img.length;i+=16){let guide=g[i+3]>30;let drawn=img[i]>200&&img[i+1]>110&&img[i+1]<210&&img[i+2]<90;
-  if(guide){total++;if(drawn)hit++} if(drawn)ink++}
- let cover=total?hit/total:0;
- if(ink<200){toast("Tulis dulu hurufnya ya ✏️");sfx("bad")}
- else if(cover>.28){sfx("good");addStars(3);if(!S.learned.includes(traceIdx)){S.learned.push(traceIdx);save();renderLetters()}}
+$("#traceCheck").onclick=()=>{if(traceScored){toast("Sudah dinilai. Hapus lalu coba lagi ya ✏️");sfx("pop");return}
+ let W=cv.width,H=cv.height,step=4,gw=W/step,gh=H/step;
+ let img=ctx.getImageData(0,0,W,H).data,g=guideData.data;
+ let guide=new Uint8Array(gw*gh),near=new Uint8Array(gw*gh),hit=0,total=0,ink=0,inkNear=0;
+ const drawnAt=(x,y)=>{let i=(y*W+x)*4;return img[i]>200&&img[i+1]>110&&img[i+1]<210&&img[i+2]<90};
+ for(let gy=0;gy<gh;gy++)for(let gx=0;gx<gw;gx++){let i=((gy*step)*W+gx*step)*4;if(g[i+3]>30)guide[gy*gw+gx]=1}
+ // "near" = guide dilated ~20px (half the 34px stroke + a child's wobble).
+ // Ink far outside the pale letter must count AGAINST the score, not just
+ // covering part of the guide count for it (Mim zigzag far off-line used
+ // to earn +3 stars on coverage alone).
+ const R=5;
+ for(let gy=0;gy<gh;gy++)for(let gx=0;gx<gw;gx++){if(!guide[gy*gw+gx])continue;
+  for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++){if(dx*dx+dy*dy>R*R)continue;
+   let nx=gx+dx,ny=gy+dy;if(nx>=0&&ny>=0&&nx<gw&&ny<gh)near[ny*gw+nx]=1}}
+ for(let gy=0;gy<gh;gy++)for(let gx=0;gx<gw;gx++){let d=drawnAt(gx*step,gy*step),c=gy*gw+gx;
+  if(guide[c]){total++;if(d)hit++} if(d){ink++;if(near[c])inkNear++}}
+ let cover=total?hit/total:0,prec=ink?inkNear/ink:0;
+ if(ink<200){toast("Tulis dulu hurufnya ya ✏️");sfx("bad");return}
+ traceScored=true;
+ let stars=cover>=.55&&prec>=.6?3:cover>=.4&&prec>=.48?2:cover>=.28&&prec>=.36?1:0;
+ if(stars){sfx("good");addStars(stars);
+  if(stars>=2&&!S.learned.includes(traceIdx)){S.learned.push(traceIdx);save();renderLetters()}}
+ else if(prec<.36){toast("Hampir! Garisnya masih keluar dari huruf pudar. Ikuti pelan-pelan ya 💪");sfx("pop")}
  else{toast("Bagus! Tebalkan lagi mengikuti huruf pudar 💪");sfx("pop")}};
 // Iqro
 const STAGES=[["Tahap 1 · Fathah (a)","َ","bunyi a","Bunyi huruf + a, contoh ba, ta, tsa"],
